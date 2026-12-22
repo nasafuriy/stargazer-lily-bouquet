@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030206">
+<title>Stargazer Lilies in 3D</title>
+<meta name="description" content="Watch a blue butterfly bring a bouquet of stargazer lilies to life. Drag to turn the flowers and explore each petal in 3D.">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{height:100vh;margin:0;overflow:hidden;background:#000;color:#fff;font:14px system-ui}
+canvas{display:block;position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+nav{opacity:.45;transition:opacity .3s;position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:10px}
+nav:hover,nav:focus-within{opacity:1}
+button{display:grid;place-items:center;cursor:pointer;color:#ffe6f4;background:#150914a1;border:1px solid #ffdfef45;border-radius:50%;width:43px;height:43px;transition:.25s}
+button:hover,button:focus-visible{background:#492338;border-color:#ffdaed}
+button[aria-pressed=true]{color:#91edff;border-color:#7adcf69e}
+svg{width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;fill:none}
+[aria-pressed=true] .off{display:none}
+#notice{position:absolute;inset:40% 10%;text-align:center}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="A blue butterfly creates a bouquet of stargazer lilies. Drag to rotate."></canvas>
+<p id="notice" hidden>This animation needs WebGL. Please enable graphics acceleration in your browser.</p>
+<nav>
+<button id="replay" aria-label="Replay" title="Replay"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg></button>
+<button id="sound" aria-label="Music" title="Music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.6"/><ellipse cx="18" cy="15" rx="3" ry="2.6"/><path class="off" d="M2 2L22 22"/></svg></button>
+</nav>
+<audio id="music" src="blue-wings.mp3" preload="auto" loop></audio>
+<script src="three.min.js"></script>
+<script src="bouquet.js"></script>
+<script src="track.js"></script>
+<script src="butterfly.js"></script>
+<script src="formation.js"></script>
+<script src="flight.js"></script>
+</body>
+</html>
